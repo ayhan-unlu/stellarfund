@@ -1,0 +1,949 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+/* ============================================
+   STELLARFUND — MATRIX THEME DESIGN SYSTEM
+   ============================================ */
+
+:root {
+  /* Matrix Colors */
+  --matrix-green: #00ff41;
+  --matrix-green-dim: #00cc33;
+  --matrix-green-dark: #003b00;
+  --matrix-green-glow: rgba(0, 255, 65, 0.3);
+  --matrix-green-subtle: rgba(0, 255, 65, 0.08);
+  --matrix-bg: #0a0a0a;
+  --matrix-bg-card: rgba(0, 255, 65, 0.03);
+  --matrix-border: rgba(0, 255, 65, 0.15);
+  --matrix-border-hover: rgba(0, 255, 65, 0.4);
+  --matrix-text: #00ff41;
+  --matrix-text-dim: #00aa2a;
+  --matrix-text-muted: #006615;
+  --matrix-white: #c0ffc0;
+  --matrix-red: #ff3333;
+  --matrix-amber: #ffaa00;
+
+  /* Typography */
+  --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+  --font-display: 'Orbitron', sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--matrix-bg);
+  color: var(--matrix-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--matrix-green);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  text-shadow: 0 0 10px var(--matrix-green-glow);
+}
+
+/* ============================================
+   DIGITAL RAIN BACKGROUND (Canvas overlay)
+   ============================================ */
+
+#matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.07;
+}
+
+/* ============================================
+   SCANLINE OVERLAY EFFECT
+   ============================================ */
+
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+
+.app-container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--matrix-border);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--matrix-green);
+  text-shadow: 0 0 20px var(--matrix-green-glow), 0 0 40px var(--matrix-green-glow);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar-brand .logo-icon {
+  font-size: 1.5rem;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.navbar-links {
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--matrix-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid transparent;
+  transition: var(--transition-normal);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--matrix-green);
+  border-color: var(--matrix-border-hover);
+  text-shadow: 0 0 10px var(--matrix-green-glow);
+  background: var(--matrix-green-subtle);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+  text-align: center;
+  padding: var(--space-3xl) 0;
+  position: relative;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--matrix-green);
+  text-shadow: 0 0 30px var(--matrix-green-glow), 0 0 60px rgba(0, 255, 65, 0.15);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: var(--space-lg);
+  animation: text-flicker 4s linear infinite;
+}
+
+.hero-subtitle {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--matrix-text-dim);
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.8;
+}
+
+.hero-typing {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--matrix-green);
+  border-right: 2px solid var(--matrix-green);
+  padding-right: 4px;
+  animation: blink-cursor 0.8s step-end infinite;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--matrix-green);
+  background: transparent;
+  color: var(--matrix-green);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--matrix-green-subtle), transparent);
+  transition: var(--transition-slow);
+}
+
+.btn:hover {
+  background: rgba(0, 255, 65, 0.1);
+  box-shadow: 0 0 20px var(--matrix-green-glow), inset 0 0 20px rgba(0, 255, 65, 0.05);
+  text-shadow: 0 0 10px var(--matrix-green-glow);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: rgba(0, 255, 65, 0.1);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.1);
+}
+
+.btn-primary:hover {
+  background: rgba(0, 255, 65, 0.2);
+  box-shadow: 0 0 30px var(--matrix-green-glow);
+}
+
+.btn-danger {
+  border-color: var(--matrix-red);
+  color: var(--matrix-red);
+}
+
+.btn-danger:hover {
+  background: rgba(255, 51, 51, 0.1);
+  box-shadow: 0 0 20px rgba(255, 51, 51, 0.3);
+}
+
+.btn-lg {
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1rem;
+  letter-spacing: 3px;
+}
+
+.btn-sm {
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.8rem;
+}
+
+.btn-wallet {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-wallet .wallet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--matrix-green);
+  box-shadow: 0 0 8px var(--matrix-green);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.btn-wallet.connected {
+  border-color: var(--matrix-green);
+  background: rgba(0, 255, 65, 0.08);
+}
+
+/* ============================================
+   CARDS (Glassmorphism Matrix Style)
+   ============================================ */
+
+.card {
+  background: var(--matrix-bg-card);
+  border: 1px solid var(--matrix-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--matrix-green),
+    transparent
+  );
+  opacity: 0;
+  transition: var(--transition-normal);
+}
+
+.card:hover {
+  border-color: var(--matrix-border-hover);
+  box-shadow: 0 0 30px rgba(0, 255, 65, 0.05);
+  transform: translateY(-2px);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--matrix-green);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-md);
+}
+
+.card-description {
+  color: var(--matrix-text-dim);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-lg);
+  line-height: 1.7;
+}
+
+/* ============================================
+   CAMPAIGN CARDS
+   ============================================ */
+
+.campaigns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.campaign-card {
+  cursor: pointer;
+}
+
+.campaign-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+}
+
+.campaign-status {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+}
+
+.status-active {
+  border: 1px solid var(--matrix-green);
+  color: var(--matrix-green);
+  background: rgba(0, 255, 65, 0.08);
+}
+
+.status-successful {
+  border: 1px solid var(--matrix-amber);
+  color: var(--matrix-amber);
+  background: rgba(255, 170, 0, 0.08);
+}
+
+.status-failed {
+  border: 1px solid var(--matrix-red);
+  color: var(--matrix-red);
+  background: rgba(255, 51, 51, 0.08);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+.progress-container {
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--matrix-green-dark);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--matrix-green);
+  border-radius: 3px;
+  transition: width 1s ease;
+  position: relative;
+  box-shadow: 0 0 10px var(--matrix-green-glow);
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-xs);
+  font-size: 0.8rem;
+  color: var(--matrix-text-dim);
+}
+
+.progress-percent {
+  color: var(--matrix-green);
+  font-weight: bold;
+}
+
+/* ============================================
+   STATS DASHBOARD
+   ============================================ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.stat-card {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--matrix-green);
+  text-shadow: 0 0 20px var(--matrix-green-glow);
+  margin-bottom: var(--space-xs);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--matrix-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--matrix-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-xs);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(0, 255, 65, 0.03);
+  border: 1px solid var(--matrix-border);
+  border-radius: var(--radius-sm);
+  color: var(--matrix-green);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  transition: var(--transition-normal);
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--matrix-green);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
+  background: rgba(0, 255, 65, 0.05);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--matrix-text-muted);
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ============================================
+   CAMPAIGN DETAIL
+   ============================================ */
+
+.campaign-detail {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.campaign-detail .card-title {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-lg);
+}
+
+.campaign-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--matrix-border);
+  border-radius: var(--radius-md);
+  background: var(--matrix-bg-card);
+}
+
+.meta-item {
+  text-align: center;
+}
+
+.meta-value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--matrix-green);
+  text-shadow: 0 0 10px var(--matrix-green-glow);
+}
+
+.meta-label {
+  font-size: 0.7rem;
+  color: var(--matrix-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.fund-section {
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  border: 1px solid var(--matrix-border);
+  border-radius: var(--radius-md);
+  background: var(--matrix-bg-card);
+}
+
+.fund-section h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-lg);
+}
+
+.fund-input-row {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.fund-input-row .form-input {
+  flex: 1;
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--matrix-green);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px var(--matrix-green-glow);
+}
+
+/* ============================================
+   TERMINAL LOG STYLE
+   ============================================ */
+
+.terminal-log {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--matrix-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--matrix-text-dim);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.terminal-log .log-entry {
+  margin-bottom: var(--space-xs);
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.terminal-log .log-time {
+  color: var(--matrix-text-muted);
+}
+
+.terminal-log .log-success {
+  color: var(--matrix-green);
+}
+
+.terminal-log .log-error {
+  color: var(--matrix-red);
+}
+
+.terminal-log .log-warn {
+  color: var(--matrix-amber);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+  border-top: 1px solid var(--matrix-border);
+  padding: var(--space-lg) var(--space-xl);
+  text-align: center;
+  color: var(--matrix-text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+
+.footer a {
+  color: var(--matrix-text-dim);
+}
+
+.footer a:hover {
+  color: var(--matrix-green);
+}
+
+/* ============================================
+   WALLET BADGE
+   ============================================ */
+
+.wallet-address {
+  font-size: 0.75rem;
+  color: var(--matrix-text-dim);
+  background: var(--matrix-green-subtle);
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid var(--matrix-border);
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   LOADING / SPINNER
+   ============================================ */
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--matrix-green-dark);
+  border-top-color: var(--matrix-green);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  color: var(--matrix-text-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.loading-text::after {
+  content: '...';
+  animation: dots 1.5s steps(3, end) infinite;
+}
+
+/* ============================================
+   TOAST / NOTIFICATION
+   ============================================ */
+
+.toast {
+  position: fixed;
+  bottom: var(--space-xl);
+  right: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid var(--matrix-green);
+  border-radius: var(--radius-sm);
+  color: var(--matrix-green);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  z-index: 1000;
+  animation: slide-in 0.3s ease;
+  box-shadow: 0 0 20px var(--matrix-green-glow);
+}
+
+.toast.error {
+  border-color: var(--matrix-red);
+  color: var(--matrix-red);
+  box-shadow: 0 0 20px rgba(255, 51, 51, 0.3);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-3xl);
+  color: var(--matrix-text-muted);
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-lg);
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  font-size: 1rem;
+  margin-bottom: var(--space-lg);
+}
+
+/* ============================================
+   BACK BUTTON
+   ============================================ */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--matrix-text-dim);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-xl);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.back-link:hover {
+  color: var(--matrix-green);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes blink-cursor {
+  50% { border-color: transparent; }
+}
+
+@keyframes text-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fade-in 0.5s ease forwards;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+  }
+
+  .campaigns-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fund-input-row {
+    flex-direction: column;
+  }
+
+  .campaign-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-title {
+    letter-spacing: 2px;
+  }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--matrix-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--matrix-green-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--matrix-green-dim);
+}
